@@ -1,5 +1,5 @@
 # Gerenciador Prop Trader
 
-V2.3: Diário Operacional independente, manual integrado e controle financeiro.
+V2.4: Diário Operacional com lista de ativos, cálculo de custos, edição e limpeza seletiva por data e ambiente. Manual integrado e controle financeiro preservados.
 
-O histórico fica no navegador, sem sincronização automática. Exporte backups financeiro e operacional separadamente. Não publique backups, credenciais nem dados operacionais.
+Dados ficam no navegador. Exporte os backups financeiro e operacional separadamente. Não publique backups nem dados operacionais.
