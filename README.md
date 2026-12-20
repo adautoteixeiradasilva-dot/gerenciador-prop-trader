@@ -1,5 +1,5 @@
 # Gerenciador Prop Trader
 
-Aplicativo HTML local V2.2, pronto para GitHub Pages; inclui o manual PDF na aba Ajuda.
+V2.3: Diário Operacional independente, manual integrado e controle financeiro.
 
-Dados ficam no navegador. Não publique backups JSON, credenciais ou dados operacionais. O aplicativo não envia ordens nem sincroniza dispositivos.
+O histórico fica no navegador, sem sincronização automática. Exporte backups financeiro e operacional separadamente. Não publique backups, credenciais nem dados operacionais.
