@@ -37,13 +37,13 @@
 <div class="card"><div class="grid">
 <div class="field"><label for="gcGoal">Meta total (US$)</label><input id="gcGoal" type="number" min="0.01" step="0.01" value="500"></div>
 <div class="field"><label for="gcTrades">Operações positivas planejadas</label><input id="gcTrades" type="number" min="1" step="1" value="5"></div>
-<div class="field"><label for="gcBasis">Base da meta</label><select id="gcBasis"><option value="gross">Bruta (antes de custos)</option><option value="net">Líquida (após taxas e slippage)</option></select></div>
-<div class="field"><label for="gcMode">Movimento de referência</label><select id="gcMode"><option value="ticks">Ticks</option><option value="points">Pontos / unidade de cotação</option><option value="renko">Renko (boxes)</option></select></div>
-<div class="field"><label for="gcMove" id="gcMoveLabel">Alvo em ticks</label><input id="gcMove" type="number" min="0.00000001" step="any" value="40"></div>
-<div class="field" id="gcBoxField" hidden><label for="gcBox">Ticks efetivos por box</label><input id="gcBox" type="number" min="1" step="1" value="10"></div>
-<div class="field"><label for="gcSlip">Slippage ida + volta (ticks)</label><input id="gcSlip" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="gcRR">Retorno/risco bruto simulado</label><input id="gcRR" type="number" min="0.1" step="0.1" value="3"></div>
 <div class="field"><label for="gcQty">Contratos para cálculo inverso</label><input id="gcQty" type="number" min="1" max="50" step="1" value="1"></div>
+<div class="field"><label for="gcMove" id="gcMoveLabel">Alvo em ticks</label><input id="gcMove" type="number" min="0.00000001" step="any" value="40"></div>
+<div class="field"><label for="gcRR">Retorno/risco bruto simulado</label><input id="gcRR" type="number" min="0.1" step="0.1" value="3"></div>
+<div class="field"><label for="gcMode">Movimento de referência</label><select id="gcMode"><option value="ticks">Ticks</option><option value="points">Pontos / unidade de cotação</option><option value="renko">Renko (boxes)</option></select></div>
+<div class="field"><label for="gcSlip">Slippage ida + volta (ticks)</label><input id="gcSlip" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="gcBasis">Base da meta</label><select id="gcBasis"><option value="gross">Bruta (antes de custos)</option><option value="net">Líquida (após taxas e slippage)</option></select></div>
+<div class="field" id="gcBoxField" hidden><label for="gcBox">Ticks efetivos por box</label><input id="gcBox" type="number" min="1" step="1" value="10"></div>
 </div><div class="grid"><div><small>Meta por operação</small><div class="kpi ok" id="gcPer">—</div></div><div><small>Limite de posição cadastrado</small><div class="kpi" id="gcLimit">—</div></div><div><small>Orçamento por stop (Planejamento)</small><div class="kpi" id="gcRiskBudget">—</div></div><div><small>Folga até teto bruto diário (SIM)</small><div class="kpi" id="gcRoom">—</div></div></div>
 <p class="quick muted">Cada linha é uma alternativa independente, não uma carteira de ativos. Mesmo número de ticks não significa igual volatilidade. Use a distância que seu gráfico permite; a meta financeira sozinha não determina quantidade de contratos. O cálculo não pressupõe que os alvos serão atingidos.</p><p class="notice" id="gcNotice" role="status"></p></div>
 <div class="card"><div class="fields"><div class="field"><label for="gcFilter">Filtrar contratos</label><select id="gcFilter"><option value="all">Todos</option><option value="Mini">Mini / padrão</option><option value="Micro">Micro</option></select></div><div class="field"><label for="gcFind">Buscar ativo</label><input id="gcFind" placeholder="MNQ, ouro, euro..."></div></div><div class="actions"><button id="gcReset" type="button">Repor movimentos individuais</button></div><p class="quick muted">Alvo individual: escreva ticks diferentes em uma linha, se necessário. Vazio usa o movimento global. Quantidade teórica arredondada para cima; “abaixo” mostra a alternativa imediatamente inferior. O cálculo inverso informa a distância mínima com a quantidade fixa acima.</p>
@@ -133,7 +133,7 @@ readStore();stageSet(storeV2.profile);storeNow();
 </script>
 <script>
 // V2.1 — replaces browser-native confirmation dialogs, which can be blocked by a preview iframe.
-document.querySelector('header .badge').textContent='Simulação local · V2.5';
+document.querySelector('header .badge').textContent='Simulação local · V2.5.1';
 const modalStyle=document.createElement('style');modalStyle.textContent='.confirm-overlay{position:fixed;inset:0;z-index:1000;background:#080d16b8;display:grid;place-items:center;padding:16px}.confirm-overlay[hidden]{display:none}.confirm-card{width:min(440px,100%);margin:0;background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:24px;box-shadow:0 18px 60px #0009}.confirm-card .actions{justify-content:flex-end;margin-top:20px}#journalMsg{min-height:22px}';document.head.appendChild(modalStyle);
 document.body.insertAdjacentHTML('beforeend','<div id="appConfirm" class="confirm-overlay" hidden><div role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText" class="confirm-card"><h2 id="confirmTitle">Confirmar ação</h2><p id="confirmText"></p><div class="actions"><button id="confirmCancel">Cancelar</button><button id="confirmYes" class="primary">Confirmar</button></div></div></div>');
 let pendingConfirmation=null,returnFocus=null;
