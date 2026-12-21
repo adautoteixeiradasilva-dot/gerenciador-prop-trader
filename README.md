@@ -1,5 +1,5 @@
 # Gerenciador Prop Trader
 
-V2.5.1: Simulador de metas por ativo com horários internacionais; Diário Operacional com lista de ativos, cálculo de custos, edição e limpeza seletiva por data e ambiente. Manual V2.5.1 de 14 páginas integrado e controle financeiro preservados.
+V2.6.0: controle de inatividade de 336 horas no Dashboard, com referência manual por ambiente, alertas aos 10 e 12 dias e manual integrado de 15 páginas. Demais funções e registros preservados.
 
 Dados ficam no navegador. Exporte os backups financeiro e operacional separadamente. Não publique backups nem dados operacionais.
